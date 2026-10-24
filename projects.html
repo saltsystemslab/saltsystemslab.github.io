@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects · SALT Systems Lab</title>
-  <meta name="description" content="Open-source projects from SALT Systems Lab: filters, hash tables, GPU data management, and AI systems.">
+  <meta name="description" content="Open-source projects from SALT Systems Lab: filters, hash tables, GPU data management, AI systems, and genomics.">
   <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
   <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -25,12 +25,13 @@
   <div class="wrap hero" style="padding-bottom: 40px">
     <p class="eyebrow">Projects</p>
     <h1>Open-source systems from SALT.</h1>
-    <p class="lede">15 projects in 4 areas, released with code, benchmarks, and the papers behind them.</p>
+    <p class="lede">18 projects in 5 areas, released with code, benchmarks, and the papers behind them.</p>
     <div class="toc">
       <a class="tone-filter" href="#filters">Filters</a>
       <a class="tone-hash" href="#hashtables">Hash Tables</a>
       <a class="tone-gpu" href="#gpu">GPU Data Management</a>
       <a class="tone-ai" href="#ai">AI Systems</a>
+      <a class="tone-genome" href="#genomics">Genomics</a>
     </div>
   </div>
 
@@ -167,6 +168,35 @@
           <p>Builds exact suffix arrays of LLM-scale corpora on a single GPU server, for corpora many times larger than GPU memory, and searches them with a batched query engine. 3.0–8.2× faster than infini-gram end to end.</p>
           <div class="meta"><span class="chip">CUDA</span><span class="chip">C++</span><span class="chip">arXiv 2026</span></div>
           <div class="links"><a href="https://saltsystemslab.github.io/Cascade/">Project site ↗</a> <a href="https://github.com/saltsystemslab/Cascade">Code</a> <a href="https://arxiv.org/abs/2610.15254">Paper</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="genomics" class="tone-genome">
+    <div class="wrap">
+      <div class="group-head"><span class="dot"></span><h2>Genomics</h2></div>
+      <p class="sub">Tools for large-scale genomic data processing, built on the counting quotient filter: k-mer counting, de Bruijn graphs, and sequence search.</p>
+      <div class="projects">
+        <article class="project" id="squeakr">
+          <h3><a href="projects/squeakr.html">Squeakr</a></h3>
+          <p class="tagline">An exact and approximate k-mer counting system</p>
+          <p>Counts k-mers exactly or approximately using the CQF. Uses 1.5–4.3× less memory than the state of the art and answers k-mer queries over an order of magnitude faster.</p>
+          <div class="meta"><span class="chip">C++</span><span class="chip">Bioinformatics 2017</span></div>
+          <div class="links"><a href="projects/squeakr.html">Details</a> <a href="https://github.com/splatlab/squeakr">Code</a> <a href="https://doi.org/10.1093/bioinformatics/btx636">Paper</a></div>
+        </article>
+        <article class="project" id="debgr">
+          <h3><a href="projects/debgr.html">deBGR</a></h3>
+          <p class="tagline">A near-exact representation of the weighted de Bruijn graph</p>
+          <p>A near-exact weighted de Bruijn graph that cuts Squeakr&#x27;s errors by four orders of magnitude while adding less than 10% space.</p>
+          <div class="meta"><span class="chip">C++</span><span class="chip">ISMB 2017</span></div>
+          <div class="links"><a href="projects/debgr.html">Details</a> <a href="https://github.com/splatlab/debgr">Code</a> <a href="https://doi.org/10.1093/bioinformatics/btx261">Paper</a></div>
+        </article>
+        <article class="project" id="mantis">
+          <h3><a href="projects/mantis.html">Mantis</a></h3>
+          <p class="tagline">A fast, small, and exact large-scale sequence-search index</p>
+          <p>Indexes thousands of raw-read experiments for exact sequence search, with no false positives or negatives. Doubles as a colored de Bruijn graph.</p>
+          <div class="meta"><span class="chip">C++</span><span class="chip">Cell Systems 2018</span><span class="chip">RECOMB 2019</span></div>
+          <div class="links"><a href="projects/mantis.html">Details</a> <a href="https://github.com/splatlab/mantis">Code</a> <a href="https://doi.org/10.1016/j.cels.2018.05.021">Paper</a></div>
         </article>
       </div>
     </div>

@@ -17,6 +17,8 @@ AREAS = {
             "Building blocks for GPU applications: memory management, hash tables, and filters designed for thousands of concurrent threads."),
     "ai": ("AI Systems", "tone-ai",
            "GPU-native infrastructure for vector search, retrieval, and LLM serving."),
+    "genomics": ("Genomics", "tone-genome",
+                 "Tools for large-scale genomic data processing, built on the counting quotient filter: k-mer counting, de Bruijn graphs, and sequence search."),
 }
 
 ORDER = {
@@ -24,6 +26,7 @@ ORDER = {
     "hashtables": ["iceberg", "zombie-hashing"],
     "gpu": ["gpu-filters", "warpspeed", "gallatin", "andes"],
     "ai": ["jasper", "inferscale", "cascade"],
+    "genomics": ["squeakr", "debgr", "mantis"],
 }
 
 # Projects whose repo hosts its own GitHub Pages site. The SALT site links straight to it,
@@ -61,6 +64,9 @@ SUMMARY = {
     "vqf": "Uses power-of-two-choices hashing and SIMD to deliver consistently high throughput across load factors, overcoming the classic time/space trade-off.",
     "adaptiveqf": "A quotient filter that adapts to false positives by extending fingerprints, so the same false positive never repeats, while keeping cache efficiency and mergeability.",
     "iceberg": "A fast, concurrent, resizable hash table that achieves both stability and low associativity. It runs on DRAM and persistent memory.",
+    "squeakr": "Counts k-mers exactly or approximately using the CQF. Uses 1.5–4.3× less memory than the state of the art and answers k-mer queries over an order of magnitude faster.",
+    "debgr": "A near-exact weighted de Bruijn graph that cuts Squeakr's errors by four orders of magnitude while adding less than 10% space.",
+    "mantis": "Indexes thousands of raw-read experiments for exact sequence search, with no false positives or negatives. Doubles as a colored de Bruijn graph.",
 }
 
 P = []
@@ -463,6 +469,106 @@ $ PMEM=1 make main && ./main -p /path/to/pmem -s 24 -t 4"""),
 }""",
 ))
 
+P.append(dict(
+    slug="squeakr", name="Squeakr", area="genomics",
+    tagline="An exact and approximate k-mer counting system",
+    tags=["C++", "Bioinformatics 2017"],
+    overview=[
+        "Squeakr is a k-mer counting and multiset-representation system built on the counting quotient filter (CQF). It can count k-mers exactly or approximately.",
+        "Squeakr uses 1.5–4.3× less memory than the state of the art, counts competitively (and faster for larger k-mers), and answers queries about a particular k-mer over an order of magnitude faster than other systems. Its k-mer representation supports fast queries and dynamic insertion, deletion, and modification, so it is immediately useful downstream, for example for de Bruijn graph traversal.",
+    ],
+    features=[
+        ("Exact or approximate", "Choose an exact representation or a smaller approximate one."),
+        ("Small and fast", "1.5–4.3× less memory than the state of the art, and much faster point queries."),
+        ("Filtering", "Drop k-mers below a count cutoff, or keep only the k-mers without counts."),
+        ("Rich CLI", "count, query, inner-prod, list, and info commands over gzip or bzip2 FASTQ input."),
+    ],
+    usage=("Build, count, and query", "bash", """make squeakr
+./squeakr count -e -k 28 -s 20 -t 1 -o data/tmp.squeakr data/test.fastq
+./squeakr query -f data/tmp.squeakr -q data/query_file -o data/query.output
+./squeakr inner_prod data/tmp.squeakr data/tmp.squeakr"""),
+    links=[("Source code", "https://github.com/splatlab/squeakr"),
+           ("Paper (Bioinformatics)", "https://doi.org/10.1093/bioinformatics/btx636")],
+    citation="""@article{pandey2017squeakr,
+  author  = {Pandey, Prashant and Bender, Michael A. and Johnson, Rob and Patro, Rob},
+  title   = {Squeakr: An Exact and Approximate k-mer Counting System},
+  journal = {Bioinformatics},
+  volume  = {34},
+  number  = {4},
+  pages   = {568--575},
+  year    = {2017},
+  doi     = {10.1093/bioinformatics/btx636}
+}""",
+))
+
+P.append(dict(
+    slug="debgr", name="deBGR", area="genomics",
+    tagline="A near-exact representation of the weighted de Bruijn graph",
+    tags=["C++", "ISMB 2017"],
+    overview=[
+        "deBGR is a memory-efficient, near-exact representation of the weighted de Bruijn graph. It builds on the counting quotient filter, which on its own gives an approximate representation of the graph.",
+        "deBGR makes four orders of magnitude fewer errors than Squeakr's approximate weighted de Bruijn graph, while using less than 10% more space. The technique relies on a simple invariant that every weighted de Bruijn graph must satisfy, so it applies to most weighted de Bruijn graph-based systems.",
+    ],
+    features=[
+        ("Near-exact", "Four orders of magnitude fewer errors than an approximate CQF representation."),
+        ("Compact", "Less than 10% more space than Squeakr's approximate representation."),
+        ("Self-correcting", "Corrects k-mer abundances using an invariant of weighted de Bruijn graphs."),
+        ("Broadly applicable", "The invariant holds for any weighted de Bruijn graph-based system."),
+    ],
+    usage=("Build the graph", "bash", """make main
+./main 0 20 12 1 test.fastq       # format, log slots, log exact slots, threads, files
+make debruijn_graph
+./debruijn_graph test.fastq       # correct k-mer abundances"""),
+    links=[("Source code", "https://github.com/splatlab/debgr"),
+           ("Paper (Bioinformatics / ISMB 2017)", "https://doi.org/10.1093/bioinformatics/btx261")],
+    citation="""@article{pandey2017debgr,
+  author  = {Pandey, Prashant and Bender, Michael A. and Johnson, Rob and Patro, Rob},
+  title   = {deBGR: an efficient and near-exact representation of the weighted de Bruijn graph},
+  journal = {Bioinformatics},
+  volume  = {33},
+  number  = {14},
+  pages   = {i133--i141},
+  year    = {2017},
+  doi     = {10.1093/bioinformatics/btx261}
+}""",
+))
+
+P.append(dict(
+    slug="mantis", name="Mantis", area="genomics",
+    tagline="A fast, small, and exact large-scale sequence-search index",
+    tags=["C++", "Cell Systems 2018", "RECOMB 2019"],
+    overview=[
+        "Mantis is a space-efficient index over thousands of raw-read experiments for large-scale sequence search. It uses counting quotient filters instead of Bloom filters, which gives fast builds and queries, small indexes, and exact results: no false positives or negatives.",
+        "Mantis is also a colored de Bruijn graph representation, so it supports graph traversal and other topological analyses as well as sequence search. A newer version compresses the color information by encoding a minimum spanning tree over the color classes.",
+    ],
+    features=[
+        ("Exact search", "No false positives or false negatives, unlike Bloom filter-based indexes."),
+        ("Colored de Bruijn graph", "Supports traversal and topological analysis, not only search."),
+        ("MST compression", "Encodes color classes as a minimum spanning tree to cut query memory."),
+        ("Built from Squeakr", "Indexes Squeakr k-mer files, and resizes automatically during the build."),
+    ],
+    usage=("Build and query an index", "bash", """mkdir build && cd build
+cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=../ .. && make install && cd ..
+
+./bin/mantis build -s 20 -i raw/incqfs.lst -o raw/      # from Squeakr files
+./bin/mantis mst -p raw/ -t 8 -k                        # compress color classes
+./bin/mantis query -p raw/ -o query.res raw/input_txns.fa"""),
+    links=[("Source code", "https://github.com/splatlab/mantis"),
+           ("Paper (Cell Systems 2018)", "https://doi.org/10.1016/j.cels.2018.05.021"),
+           ("Preprint (bioRxiv)", "https://www.biorxiv.org/content/10.1101/217372")],
+    citation="""@article{pandey2018mantis,
+  author  = {Pandey, Prashant and Almodaresi, Fatemeh and Bender, Michael A. and Ferdman, Michael
+             and Johnson, Rob and Patro, Rob},
+  title   = {Mantis: A Fast, Small, and Exact Large-Scale Sequence-Search Index},
+  journal = {Cell Systems},
+  volume  = {7},
+  number  = {2},
+  pages   = {201--207},
+  year    = {2018},
+  doi     = {10.1016/j.cels.2018.05.021}
+}""",
+))
+
 BY_SLUG = {p["slug"]: p for p in P}
 assert sorted(BY_SLUG) == sorted(s for v in ORDER.values() for s in v)
 
@@ -616,7 +722,7 @@ def projects_page():
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects · SALT Systems Lab</title>
-  <meta name="description" content="Open-source projects from SALT Systems Lab: filters, hash tables, GPU data management, and AI systems.">
+  <meta name="description" content="Open-source projects from SALT Systems Lab: filters, hash tables, GPU data management, AI systems, and genomics.">
   <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
   <link rel="stylesheet" href="assets/style.css">
 </head>

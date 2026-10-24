@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mantis · SALT Systems Lab</title>
+  <meta name="description" content="Mantis: A fast, small, and exact large-scale sequence-search index. An open-source project from SALT Systems Lab.">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo-mark.svg">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="tone-genome">
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><img class="mark" src="../assets/logo-mark.svg" alt=""> SALT Systems Lab</a>
+    <nav class="main">
+      <a href="../">Home</a>
+      <a href="../projects.html" aria-current="page">Projects</a>
+      <a href="https://github.com/saltsystemslab">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero detail-hero">
+    <p class="crumbs"><a href="../projects.html">Projects</a> / <a href="../projects.html#genomics">Genomics</a></p>
+    <h1>Mantis</h1>
+    <p class="lede">A fast, small, and exact large-scale sequence-search index</p>
+    <div class="meta"><span class="chip">C++</span><span class="chip">Cell Systems 2018</span><span class="chip">RECOMB 2019</span></div>
+  </div>
+
+  <div class="wrap detail">
+    <article class="prose">
+      <h2>Overview</h2><p>Mantis is a space-efficient index over thousands of raw-read experiments for large-scale sequence search. It uses counting quotient filters instead of Bloom filters, which gives fast builds and queries, small indexes, and exact results: no false positives or negatives.</p><p>Mantis is also a colored de Bruijn graph representation, so it supports graph traversal and other topological analyses as well as sequence search. A newer version compresses the color information by encoding a minimum spanning tree over the color classes.</p><h2>Key features</h2><div class="features"><div class="feature"><h3>Exact search</h3><p>No false positives or false negatives, unlike Bloom filter-based indexes.</p></div><div class="feature"><h3>Colored de Bruijn graph</h3><p>Supports traversal and topological analysis, not only search.</p></div><div class="feature"><h3>MST compression</h3><p>Encodes color classes as a minimum spanning tree to cut query memory.</p></div><div class="feature"><h3>Built from Squeakr</h3><p>Indexes Squeakr k-mer files, and resizes automatically during the build.</p></div></div><h2>Build and query an index</h2><pre><code class="lang-bash">mkdir build &amp;&amp; cd build
+cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=../ .. &amp;&amp; make install &amp;&amp; cd ..
+
+./bin/mantis build -s 20 -i raw/incqfs.lst -o raw/      # from Squeakr files
+./bin/mantis mst -p raw/ -t 8 -k                        # compress color classes
+./bin/mantis query -p raw/ -o query.res raw/input_txns.fa</code></pre><h2>Citation</h2><pre><code>@article{pandey2018mantis,
+  author  = {Pandey, Prashant and Almodaresi, Fatemeh and Bender, Michael A. and Ferdman, Michael
+             and Johnson, Rob and Patro, Rob},
+  title   = {Mantis: A Fast, Small, and Exact Large-Scale Sequence-Search Index},
+  journal = {Cell Systems},
+  volume  = {7},
+  number  = {2},
+  pages   = {201--207},
+  year    = {2018},
+  doi     = {10.1016/j.cels.2018.05.021}
+}</code></pre>
+    </article>
+    <aside class="side">
+      <div class="side-box">
+        <h3>Links</h3>
+        <ul class="side-links"><li><a href="https://github.com/splatlab/mantis">Source code →</a></li><li><a href="https://doi.org/10.1016/j.cels.2018.05.021">Paper (Cell Systems 2018) →</a></li><li><a href="https://www.biorxiv.org/content/10.1101/217372">Preprint (bioRxiv) →</a></li></ul>
+      </div>
+      <div class="side-box">
+        <h3>More in Genomics</h3>
+        <ul class="related"><li><a href="squeakr.html">Squeakr</a><span>An exact and approximate k-mer counting system</span></li><li><a href="debgr.html">deBGR</a><span>A near-exact representation of the weighted de Bruijn graph</span></li></ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© SALT Systems Lab, Northeastern University</span>
+    <span><a href="https://github.com/saltsystemslab">GitHub</a> · <a href="https://prashantpandey.github.io/">Prashant Pandey</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

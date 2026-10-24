@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Squeakr · SALT Systems Lab</title>
+  <meta name="description" content="Squeakr: An exact and approximate k-mer counting system. An open-source project from SALT Systems Lab.">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo-mark.svg">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="tone-genome">
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><img class="mark" src="../assets/logo-mark.svg" alt=""> SALT Systems Lab</a>
+    <nav class="main">
+      <a href="../">Home</a>
+      <a href="../projects.html" aria-current="page">Projects</a>
+      <a href="https://github.com/saltsystemslab">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero detail-hero">
+    <p class="crumbs"><a href="../projects.html">Projects</a> / <a href="../projects.html#genomics">Genomics</a></p>
+    <h1>Squeakr</h1>
+    <p class="lede">An exact and approximate k-mer counting system</p>
+    <div class="meta"><span class="chip">C++</span><span class="chip">Bioinformatics 2017</span></div>
+  </div>
+
+  <div class="wrap detail">
+    <article class="prose">
+      <h2>Overview</h2><p>Squeakr is a k-mer counting and multiset-representation system built on the counting quotient filter (CQF). It can count k-mers exactly or approximately.</p><p>Squeakr uses 1.5–4.3× less memory than the state of the art, counts competitively (and faster for larger k-mers), and answers queries about a particular k-mer over an order of magnitude faster than other systems. Its k-mer representation supports fast queries and dynamic insertion, deletion, and modification, so it is immediately useful downstream, for example for de Bruijn graph traversal.</p><h2>Key features</h2><div class="features"><div class="feature"><h3>Exact or approximate</h3><p>Choose an exact representation or a smaller approximate one.</p></div><div class="feature"><h3>Small and fast</h3><p>1.5–4.3× less memory than the state of the art, and much faster point queries.</p></div><div class="feature"><h3>Filtering</h3><p>Drop k-mers below a count cutoff, or keep only the k-mers without counts.</p></div><div class="feature"><h3>Rich CLI</h3><p>count, query, inner-prod, list, and info commands over gzip or bzip2 FASTQ input.</p></div></div><h2>Build, count, and query</h2><pre><code class="lang-bash">make squeakr
+./squeakr count -e -k 28 -s 20 -t 1 -o data/tmp.squeakr data/test.fastq
+./squeakr query -f data/tmp.squeakr -q data/query_file -o data/query.output
+./squeakr inner_prod data/tmp.squeakr data/tmp.squeakr</code></pre><h2>Citation</h2><pre><code>@article{pandey2017squeakr,
+  author  = {Pandey, Prashant and Bender, Michael A. and Johnson, Rob and Patro, Rob},
+  title   = {Squeakr: An Exact and Approximate k-mer Counting System},
+  journal = {Bioinformatics},
+  volume  = {34},
+  number  = {4},
+  pages   = {568--575},
+  year    = {2017},
+  doi     = {10.1093/bioinformatics/btx636}
+}</code></pre>
+    </article>
+    <aside class="side">
+      <div class="side-box">
+        <h3>Links</h3>
+        <ul class="side-links"><li><a href="https://github.com/splatlab/squeakr">Source code →</a></li><li><a href="https://doi.org/10.1093/bioinformatics/btx636">Paper (Bioinformatics) →</a></li></ul>
+      </div>
+      <div class="side-box">
+        <h3>More in Genomics</h3>
+        <ul class="related"><li><a href="debgr.html">deBGR</a><span>A near-exact representation of the weighted de Bruijn graph</span></li><li><a href="mantis.html">Mantis</a><span>A fast, small, and exact large-scale sequence-search index</span></li></ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© SALT Systems Lab, Northeastern University</span>
+    <span><a href="https://github.com/saltsystemslab">GitHub</a> · <a href="https://prashantpandey.github.io/">Prashant Pandey</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -14,6 +14,8 @@
   --filter-soft: #f5ecdc;
   --hash: #7a3f8f;
   --hash-soft: #f1e6f5;
+  --genome: #1f6f8b;
+  --genome-soft: #e0eef3;
   --radius: 10px;
   --max: 1080px;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -37,6 +39,8 @@
     --filter-soft: #33291a;
     --hash: #c99be0;
     --hash-soft: #2e2236;
+    --genome: #6bbfd9;
+    --genome-soft: #1b2d34;
   }
 }
 
@@ -121,6 +125,7 @@ section .sub { color: var(--muted); margin: 0 0 32px; max-width: 70ch; }
 .tone-ai     { --tone: var(--ai);     --tone-soft: var(--ai-soft); }
 .tone-filter { --tone: var(--filter); --tone-soft: var(--filter-soft); }
 .tone-hash   { --tone: var(--hash);   --tone-soft: var(--hash-soft); }
+.tone-genome { --tone: var(--genome); --tone-soft: var(--genome-soft); }
 
 .chip {
   font-family: var(--mono); font-size: 12.5px; padding: 3px 9px; border-radius: 999px;
