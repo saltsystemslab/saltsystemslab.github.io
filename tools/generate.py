@@ -18,7 +18,7 @@ AREAS = {
     "ai": ("AI Systems", "tone-ai",
            "GPU-native infrastructure for vector search, retrieval, and LLM serving."),
     "genomics": ("Genomics", "tone-genome",
-                 "Tools for large-scale genomic data processing, built on the counting quotient filter: k-mer counting, de Bruijn graphs, and sequence search."),
+                 "Tools for large-scale genomic data processing: k-mer counting, de Bruijn graphs, and exact and noise-robust sequence search."),
 }
 
 ORDER = {
@@ -26,7 +26,7 @@ ORDER = {
     "hashtables": ["iceberg", "zombie-hashing"],
     "gpu": ["gpu-filters", "warpspeed", "gallatin", "andes"],
     "ai": ["jasper", "inferscale", "cascade"],
-    "genomics": ["squeakr", "debgr", "mantis"],
+    "genomics": ["squeakr", "debgr", "mantis", "locale"],
 }
 
 # Projects whose repo hosts its own GitHub Pages site. The SALT site links straight to it,
@@ -35,12 +35,13 @@ SITES = {
     "jasper": "https://saltsystemslab.github.io/Jasper/",
     "adaptiveqf": "https://saltsystemslab.github.io/adaptiveqf/",
     "cascade": "https://saltsystemslab.github.io/Cascade/",
+    "inferscale": "https://saltsystemslab.github.io/InferScale/",
 }
 
 
 # Projects that are listed but not released yet: their cards show a "Coming soon" badge
 # and they get no detail page. Remove a slug from here once its page or site is ready.
-COMING_SOON = {"andes", "inferscale"}
+COMING_SOON = {"andes"}
 
 
 def url_for(p, prefix=""):
@@ -66,6 +67,7 @@ SUMMARY = {
     "iceberg": "A fast, concurrent, resizable hash table that achieves both stability and low associativity. It runs on DRAM and persistent memory.",
     "squeakr": "Counts k-mers exactly or approximately using the CQF. Uses 1.5–4.3× less memory than the state of the art and answers k-mer queries over an order of magnitude faster.",
     "debgr": "A near-exact weighted de Bruijn graph that cuts Squeakr's errors by four orders of magnitude while adding less than 10% space.",
+    "locale": "A DNA embedding model trained to rank locally aligned sequences first, so search over raw-read repositories stays accurate under mutations and sequencing noise. 4.5× the AUPRC of MetaGraph at SRA scale.",
     "mantis": "Indexes thousands of raw-read experiments for exact sequence search, with no false positives or negatives. Doubles as a colored de Bruijn graph.",
 }
 
@@ -566,6 +568,39 @@ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=../ .. && make install &
   pages   = {201--207},
   year    = {2018},
   doi     = {10.1016/j.cels.2018.05.021}
+}""",
+))
+
+P.append(dict(
+    slug="locale", name="LOCALE", area="genomics",
+    tagline="Local-alignment embeddings for noise-robust DNA search at scale",
+    tags=["Python", "CUDA", "bioRxiv 2026"],
+    overview=[
+        "LOCALE treats search over raw sequencing-read repositories such as the NIH SRA as dense retrieval. It learns DNA embeddings whose inner product ranks locally aligned sequences above unaligned ones, so a query finds the accessions that contain it.",
+        "k-mer indexes such as MetaGraph test exact k-mer membership, and a single substitution can invalidate up to k overlapping k-mers. LOCALE is trained contrastively on pairs of overlapping crops, with one crop corrupted by substitutions, insertions, and deletions, so its matches survive genomic variation and sequencing errors.",
+    ],
+    features=[
+        ("Noise-robust recall", "63.2% average recall at 10% variation on a 50-accession benchmark. Existing k-mer indexes and DNA embedding methods stay below 35%."),
+        ("SRA scale", "Indexes 4,571 accessions (296 Gbp, 2.06 billion vectors) with 4.5× the AUPRC of MetaGraph."),
+        ("Fast GPU search", "A single-node GPU IVF-PQ index keeps a 3.6× AUPRC advantage at MetaGraph's query latency."),
+        ("Cross-genotype search", "0.813 recall on Hepatitis B genotypes that differ by more than 8%, versus 0.518 for MetaGraph."),
+    ],
+    usage=("Quick start (benchmark)", "bash", """uv sync
+cd benchmark
+uv run python scripts/run_benchmark.py \\
+  --config configs/locale_config.yaml \\
+  --max_accessions 3 \\
+  --num_queries 20 \\
+  --index_dir /tmp/locale_smoke_index"""),
+    links=[("Source code", "https://github.com/ryansynk/locale"),
+           ("Paper (bioRxiv)", "https://www.biorxiv.org/content/10.64898/2026.05.12.724581v3.full.pdf"),
+           ("Model checkpoint", "https://huggingface.co/rsynk/locale")],
+    citation="""@article{synk2026locale,
+  title   = {LOCALE: Local-Alignment Embeddings for Noise-Robust DNA Search at Scale},
+  author  = {Synk, Ryan P. and Pandey, Prashant and Sahinalp, S. Cenk and Duraiswami, Ramani},
+  journal = {bioRxiv},
+  year    = {2026},
+  doi     = {10.64898/2026.05.12.724581}
 }""",
 ))
 

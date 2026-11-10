@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LOCALE · SALT Systems Lab</title>
+  <meta name="description" content="LOCALE: Local-alignment embeddings for noise-robust DNA search at scale. An open-source project from SALT Systems Lab.">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo-mark.svg">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="tone-genome">
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><img class="mark" src="../assets/logo-mark.svg" alt=""> SALT Systems Lab</a>
+    <nav class="main">
+      <a href="../">Home</a>
+      <a href="../projects.html" aria-current="page">Projects</a>
+      <a href="https://github.com/saltsystemslab">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero detail-hero">
+    <p class="crumbs"><a href="../projects.html">Projects</a> / <a href="../projects.html#genomics">Genomics</a></p>
+    <h1>LOCALE</h1>
+    <p class="lede">Local-alignment embeddings for noise-robust DNA search at scale</p>
+    <div class="meta"><span class="chip">Python</span><span class="chip">CUDA</span><span class="chip">bioRxiv 2026</span></div>
+  </div>
+
+  <div class="wrap detail">
+    <article class="prose">
+      <h2>Overview</h2><p>LOCALE treats search over raw sequencing-read repositories such as the NIH SRA as dense retrieval. It learns DNA embeddings whose inner product ranks locally aligned sequences above unaligned ones, so a query finds the accessions that contain it.</p><p>k-mer indexes such as MetaGraph test exact k-mer membership, and a single substitution can invalidate up to k overlapping k-mers. LOCALE is trained contrastively on pairs of overlapping crops, with one crop corrupted by substitutions, insertions, and deletions, so its matches survive genomic variation and sequencing errors.</p><h2>Key features</h2><div class="features"><div class="feature"><h3>Noise-robust recall</h3><p>63.2% average recall at 10% variation on a 50-accession benchmark. Existing k-mer indexes and DNA embedding methods stay below 35%.</p></div><div class="feature"><h3>SRA scale</h3><p>Indexes 4,571 accessions (296 Gbp, 2.06 billion vectors) with 4.5× the AUPRC of MetaGraph.</p></div><div class="feature"><h3>Fast GPU search</h3><p>A single-node GPU IVF-PQ index keeps a 3.6× AUPRC advantage at MetaGraph&#x27;s query latency.</p></div><div class="feature"><h3>Cross-genotype search</h3><p>0.813 recall on Hepatitis B genotypes that differ by more than 8%, versus 0.518 for MetaGraph.</p></div></div><h2>Quick start (benchmark)</h2><pre><code class="lang-bash">uv sync
+cd benchmark
+uv run python scripts/run_benchmark.py \
+  --config configs/locale_config.yaml \
+  --max_accessions 3 \
+  --num_queries 20 \
+  --index_dir /tmp/locale_smoke_index</code></pre><h2>Citation</h2><pre><code>@article{synk2026locale,
+  title   = {LOCALE: Local-Alignment Embeddings for Noise-Robust DNA Search at Scale},
+  author  = {Synk, Ryan P. and Pandey, Prashant and Sahinalp, S. Cenk and Duraiswami, Ramani},
+  journal = {bioRxiv},
+  year    = {2026},
+  doi     = {10.64898/2026.05.12.724581}
+}</code></pre>
+    </article>
+    <aside class="side">
+      <div class="side-box">
+        <h3>Links</h3>
+        <ul class="side-links"><li><a href="https://github.com/ryansynk/locale">Source code →</a></li><li><a href="https://www.biorxiv.org/content/10.64898/2026.05.12.724581v3.full.pdf">Paper (bioRxiv) →</a></li><li><a href="https://huggingface.co/rsynk/locale">Model checkpoint →</a></li></ul>
+      </div>
+      <div class="side-box">
+        <h3>More in Genomics</h3>
+        <ul class="related"><li><a href="squeakr.html">Squeakr</a><span>An exact and approximate k-mer counting system</span></li><li><a href="debgr.html">deBGR</a><span>A near-exact representation of the weighted de Bruijn graph</span></li><li><a href="mantis.html">Mantis</a><span>A fast, small, and exact large-scale sequence-search index</span></li></ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© SALT Systems Lab, Northeastern University</span>
+    <span><a href="https://github.com/saltsystemslab">GitHub</a> · <a href="https://prashantpandey.github.io/">Prashant Pandey</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

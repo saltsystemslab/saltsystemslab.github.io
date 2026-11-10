@@ -25,7 +25,7 @@
   <div class="wrap hero" style="padding-bottom: 40px">
     <p class="eyebrow">Projects</p>
     <h1>Open-source systems from SALT.</h1>
-    <p class="lede">18 projects in 5 areas, released with code, benchmarks, and the papers behind them.</p>
+    <p class="lede">19 projects in 5 areas, released with code, benchmarks, and the papers behind them.</p>
     <div class="toc">
       <a class="tone-filter" href="#filters">Filters</a>
       <a class="tone-hash" href="#hashtables">Hash Tables</a>
@@ -156,11 +156,11 @@
           <div class="links"><a href="https://saltsystemslab.github.io/Jasper/">Project site ↗</a> <a href="https://github.com/saltsystemslab/Jasper">Code</a></div>
         </article>
         <article class="project" id="inferscale">
-          <h3>InferScale <span class="soon">Coming soon</span></h3>
+          <h3><a href="https://saltsystemslab.github.io/InferScale/">InferScale</a></h3>
           <p class="tagline">GPU-native KV injection for personalized LLM serving</p>
           <p>An LLM inference framework that precomputes KV caches for memory chunks and injects the retrieved ones directly on the GPU. Time-to-first-token stays nearly flat as more memory is retrieved.</p>
           <div class="meta"><span class="chip">Python</span><span class="chip">CUDA</span><span class="chip">arXiv 2026</span></div>
-          <div class="links"><a href="https://github.com/saltsystemslab/InferScale">Code</a> <a href="https://arxiv.org/abs/2607.27090">Paper</a></div>
+          <div class="links"><a href="https://saltsystemslab.github.io/InferScale/">Project site ↗</a> <a href="https://github.com/saltsystemslab/InferScale">Code</a> <a href="https://arxiv.org/abs/2607.27090">Paper</a></div>
         </article>
         <article class="project" id="cascade">
           <h3><a href="https://saltsystemslab.github.io/Cascade/">Cascade</a></h3>
@@ -175,7 +175,7 @@
   <section id="genomics" class="tone-genome">
     <div class="wrap">
       <div class="group-head"><span class="dot"></span><h2>Genomics</h2></div>
-      <p class="sub">Tools for large-scale genomic data processing, built on the counting quotient filter: k-mer counting, de Bruijn graphs, and sequence search.</p>
+      <p class="sub">Tools for large-scale genomic data processing: k-mer counting, de Bruijn graphs, and exact and noise-robust sequence search.</p>
       <div class="projects">
         <article class="project" id="squeakr">
           <h3><a href="projects/squeakr.html">Squeakr</a></h3>
@@ -197,6 +197,13 @@
           <p>Indexes thousands of raw-read experiments for exact sequence search, with no false positives or negatives. Doubles as a colored de Bruijn graph.</p>
           <div class="meta"><span class="chip">C++</span><span class="chip">Cell Systems 2018</span><span class="chip">RECOMB 2019</span></div>
           <div class="links"><a href="projects/mantis.html">Details</a> <a href="https://github.com/splatlab/mantis">Code</a> <a href="https://doi.org/10.1016/j.cels.2018.05.021">Paper</a></div>
+        </article>
+        <article class="project" id="locale">
+          <h3><a href="projects/locale.html">LOCALE</a></h3>
+          <p class="tagline">Local-alignment embeddings for noise-robust DNA search at scale</p>
+          <p>A DNA embedding model trained to rank locally aligned sequences first, so search over raw-read repositories stays accurate under mutations and sequencing noise. 4.5× the AUPRC of MetaGraph at SRA scale.</p>
+          <div class="meta"><span class="chip">Python</span><span class="chip">CUDA</span><span class="chip">bioRxiv 2026</span></div>
+          <div class="links"><a href="projects/locale.html">Details</a> <a href="https://github.com/ryansynk/locale">Code</a> <a href="https://www.biorxiv.org/content/10.64898/2026.05.12.724581v3.full.pdf">Paper</a></div>
         </article>
       </div>
     </div>
