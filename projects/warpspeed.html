@@ -26,7 +26,7 @@
     <p class="crumbs"><a href="../projects.html">Projects</a> / <a href="../projects.html#gpu">GPU Data Management</a></p>
     <h1>warpSpeed</h1>
     <p class="lede">Concurrent GPU hash tables</p>
-    <div class="meta"><span class="chip">CUDA</span></div>
+    <div class="meta"><span class="chip">CUDA</span><span class="chip">ALENEX 2026</span></div>
   </div>
 
   <div class="wrap detail">
@@ -39,16 +39,23 @@ __device__ bool remove(tile_type tile, Key key);
 uint64_t b = get_lock_bucket(tile, key);
 stall_lock(tile, b);
 upsert_replace_no_lock(tile, key, val);
-unlock(tile, b);</code></pre>
+unlock(tile, b);</code></pre><h2>Citation</h2><pre><code>@inproceedings{mccoy2026warpspeed,
+  author    = {McCoy, Hunter and Pandey, Prashant},
+  title     = {WarpSpeed: A High-Performance Library for Concurrent GPU Hash Tables},
+  booktitle = {Proceedings of the SIAM Symposium on Algorithm Engineering and Experiments (ALENEX)},
+  pages     = {15--30},
+  year      = {2026},
+  doi       = {10.1137/1.9781611978957.2}
+}</code></pre>
     </article>
     <aside class="side">
       <div class="side-box">
         <h3>Links</h3>
-        <ul class="side-links"><li><a href="https://github.com/saltsystemslab/warpSpeed">Source code →</a></li></ul>
+        <ul class="side-links"><li><a href="https://github.com/saltsystemslab/warpSpeed">Source code →</a></li><li><a href="https://doi.org/10.1137/1.9781611978957.2">Paper (ALENEX 2026) →</a></li><li><a href="https://arxiv.org/abs/2509.16407">Paper (arXiv) →</a></li></ul>
       </div>
       <div class="side-box">
         <h3>More in GPU Data Management</h3>
-        <ul class="related"><li><a href="gpu-filters.html">GPU Filters</a><span>High-performance filters for GPUs</span></li><li><a href="gallatin.html">Gallatin</a><span>General-purpose GPU memory manager</span></li><li><strong>Andes</strong><span>Coming soon</span></li></ul>
+        <ul class="related"><li><a href="gpu-filters.html">GPU Filters</a><span>High-performance filters for GPUs</span></li><li><a href="gallatin.html">Gallatin</a><span>General-purpose GPU memory manager</span></li><li><a href="andes.html">Andes</a><span>Efficient dynamic tasking on GPUs</span></li></ul>
       </div>
     </aside>
   </div>

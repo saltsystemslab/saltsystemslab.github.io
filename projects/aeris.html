@@ -26,7 +26,7 @@
     <p class="crumbs"><a href="../projects.html">Projects</a> / <a href="../projects.html#filters">Filters</a></p>
     <h1>Aeris Filter</h1>
     <p class="lede">Adaptive, expandable range filter</p>
-    <div class="meta"><span class="chip">C</span><span class="chip">C++</span><span class="chip">SplinterDB</span></div>
+    <div class="meta"><span class="chip">C</span><span class="chip">C++</span><span class="chip">SplinterDB</span><span class="chip">SIGMOD 2026</span></div>
   </div>
 
   <div class="wrap detail">
@@ -39,12 +39,21 @@ qf_insert_memento(arqf-&gt;qf, value, 0, &amp;fingerprint);       // insert
 result = qf_point_query(arqf-&gt;qf, left, QF_NO_LOCK);       // query
 result = qf_range_query(arqf-&gt;qf, left, right, QF_NO_LOCK);
 
-arqf_adapt_range(arqf, left, right, 0);                     // fix a false positive</code></pre>
+arqf_adapt_range(arqf, left, right, 0);                     // fix a false positive</code></pre><h2>Citation</h2><pre><code>@article{chesetti2026aeris,
+  author  = {Chesetti, Yuvaraj and Eslami, Navid and Zhang, Huanchen and Dayan, Niv and Pandey, Prashant},
+  title   = {Aeris Filter: A Strongly and Monotonically Adaptive Range Filter},
+  journal = {Proceedings of the ACM on Management of Data},
+  volume  = {4},
+  number  = {1},
+  pages   = {1--26},
+  year    = {2026},
+  doi     = {10.1145/3786621}
+}</code></pre>
     </article>
     <aside class="side">
       <div class="side-box">
         <h3>Links</h3>
-        <ul class="side-links"><li><a href="https://github.com/saltsystemslab/AerisFilter">Source code →</a></li></ul>
+        <ul class="side-links"><li><a href="https://github.com/saltsystemslab/AerisFilter">Source code →</a></li><li><a href="https://prashantpandey.github.io/assets/pdf/uploads/sigmod26_aeris.pdf">Paper (SIGMOD 2026) →</a></li><li><a href="https://doi.org/10.1145/3786621">DOI: 10.1145/3786621 →</a></li></ul>
       </div>
       <div class="side-box">
         <h3>More in Filters</h3>

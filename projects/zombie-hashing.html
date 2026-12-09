@@ -26,7 +26,7 @@
     <p class="crumbs"><a href="../projects.html">Projects</a> / <a href="../projects.html#hashtables">Hash Tables</a></p>
     <h1>Zombie Hashing</h1>
     <p class="lede">Linear probing with consistent performance at high load</p>
-    <div class="meta"><span class="chip">C</span><span class="chip">C++</span></div>
+    <div class="meta"><span class="chip">C</span><span class="chip">C++</span><span class="chip">SIGMOD 2025</span></div>
   </div>
 
   <div class="wrap detail">
@@ -35,12 +35,21 @@
 ./setup.sh
 ./run_throughput.sh   # churn throughput experiments
 ./run_latency.sh      # churn latency experiments
-./plot_data.sh        # report at ./bench/report/main.pdf</code></pre>
+./plot_data.sh        # report at ./bench/report/main.pdf</code></pre><h2>Citation</h2><pre><code>@article{chesetti2025zombie,
+  author  = {Chesetti, Yuvaraj and Shi, Benwei and Phillips, Jeff M. and Pandey, Prashant},
+  title   = {Zombie Hashing: Reanimating Tombstones in Graveyard},
+  journal = {Proceedings of the ACM on Management of Data},
+  volume  = {3},
+  number  = {3},
+  pages   = {1--27},
+  year    = {2025},
+  doi     = {10.1145/3725424}
+}</code></pre>
     </article>
     <aside class="side">
       <div class="side-box">
         <h3>Links</h3>
-        <ul class="side-links"><li><a href="https://github.com/saltsystemslab/ZombieHT">Source code →</a></li></ul>
+        <ul class="side-links"><li><a href="https://github.com/saltsystemslab/ZombieHT">Source code →</a></li><li><a href="https://doi.org/10.1145/3725424">Paper (SIGMOD 2025) →</a></li></ul>
       </div>
       <div class="side-box">
         <h3>More in Hash Tables</h3>

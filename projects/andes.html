@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andes · SALT Systems Lab</title>
+  <meta name="description" content="Andes: Efficient dynamic tasking on GPUs. An open-source project from SALT Systems Lab.">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo-mark.svg">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="tone-gpu">
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><img class="mark" src="../assets/logo-mark.svg" alt=""> SALT Systems Lab</a>
+    <nav class="main">
+      <a href="../">Home</a>
+      <a href="../projects.html" aria-current="page">Projects</a>
+      <a href="https://github.com/saltsystemslab">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero detail-hero">
+    <p class="crumbs"><a href="../projects.html">Projects</a> / <a href="../projects.html#gpu">GPU Data Management</a></p>
+    <h1>Andes</h1>
+    <p class="lede">Efficient dynamic tasking on GPUs</p>
+    <div class="meta"><span class="chip">CUDA</span><span class="chip">Header-only</span><span class="chip">arXiv 2026</span></div>
+  </div>
+
+  <div class="wrap detail">
+    <article class="prose">
+      <h2>Overview</h2><p>Graph traversal, combinatorial search, and state-space exploration are hard to schedule on GPUs because their parallel work is generated dynamically as the computation runs. Andes is a GPU task runtime that lets tasks discover and spawn new work directly on the device, with no host round-trips.</p><p>Andes groups dynamically generated work into device-launched, bulk-synchronous phases, which keeps scheduling overhead low. Its Flows programming interface exposes the structure of a computation and its dependencies, so the runtime can fuse tasks, specialize kernels, and build hierarchical reductions.</p><h2>Key features</h2><div class="features"><div class="feature"><h3>On-device graph growth</h3><p>recurse() re-submits a task to data-dependent depth, and device_subflow() builds and launches a new flow from inside a running task.</p></div><div class="feature"><h3>Composable Flows</h3><p>Chain transform, filter, reduce, aggregate, scan, sort, while_loop, and frontier stages. Adjacent operations fuse into single kernels.</p></div><div class="feature"><h3>Fast</h3><p>Matches or beats competing GPU tasking frameworks on twelve benchmarks, with a 4.0× speedup on single-source shortest paths over the fastest one.</p></div><div class="feature"><h3>Model checking</h3><p>A GPU port of the Rumur model checker reaches 6.4–24.3× higher state-exploration throughput than GPUExplore 3.0.</p></div></div><h2>Spawn 100 million tasks and reduce them on the GPU</h2><pre><code class="lang-cpp">#include &lt;andes/andes.cuh&gt;
+#include &lt;andes/operations/lambda_reducer.cuh&gt;
+using namespace andes;
+
+runtime rt;   // executor + Gallatin allocator from one budget
+
+auto flow_ = flow(rt)
+    .for_each([]__device__(auto&amp; ctx, int) { return DIMS&lt;1&gt;(100&#x27;000&#x27;000); })
+    .transform([]__device__(auto&amp; ctx, int) { return wrap(ctx.get_task_id()); })
+    .reduce(sum_reducer&lt;uint64_t&gt;());
+
+auto handle = flow_.finalize_with_result().submit(0);
+rt.launch_tasks();   // the only host call; handle.get() holds the sum</code></pre><h2>Citation</h2><pre><code>@article{mccoy2026andes,
+  title   = {Andes: Efficient Dynamic Tasking on GPUs},
+  author  = {McCoy, Hunter and Pandey, Prashant},
+  journal = {arXiv preprint arXiv:2612.09389},
+  year    = {2026},
+  doi     = {10.48550/arXiv.2612.09389}
+}</code></pre>
+    </article>
+    <aside class="side">
+      <div class="side-box">
+        <h3>Links</h3>
+        <ul class="side-links"><li><a href="https://github.com/saltsystemslab/andes">Source code →</a></li><li><a href="https://arxiv.org/pdf/2612.09389">Paper (arXiv) →</a></li><li><a href="https://doi.org/10.48550/arXiv.2612.09389">DOI: 10.48550/arXiv.2612.09389 →</a></li></ul>
+      </div>
+      <div class="side-box">
+        <h3>More in GPU Data Management</h3>
+        <ul class="related"><li><a href="gpu-filters.html">GPU Filters</a><span>High-performance filters for GPUs</span></li><li><a href="warpspeed.html">warpSpeed</a><span>Concurrent GPU hash tables</span></li><li><a href="gallatin.html">Gallatin</a><span>General-purpose GPU memory manager</span></li></ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© SALT Systems Lab, Northeastern University</span>
+    <span><a href="https://github.com/saltsystemslab">GitHub</a> · <a href="https://prashantpandey.github.io/">Prashant Pandey</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

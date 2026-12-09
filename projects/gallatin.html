@@ -47,16 +47,23 @@ __global__ void kernel() {
 
 init_global_allocator(16ULL &lt;&lt; 30, /*seed=*/42);   // host
 kernel&lt;&lt;&lt;blocks, threads&gt;&gt;&gt;();
-free_global_allocator();</code></pre>
+free_global_allocator();</code></pre><h2>Citation</h2><pre><code>@inproceedings{mccoy2024gallatin,
+  author    = {McCoy, Hunter and Pandey, Prashant},
+  title     = {Gallatin: A General-Purpose GPU Memory Manager},
+  booktitle = {Proceedings of the 29th ACM SIGPLAN Annual Symposium on Principles and Practice of Parallel Programming (PPoPP)},
+  pages     = {364--376},
+  year      = {2024},
+  doi       = {10.1145/3627535.3638499}
+}</code></pre>
     </article>
     <aside class="side">
       <div class="side-box">
         <h3>Links</h3>
-        <ul class="side-links"><li><a href="https://github.com/saltsystemslab/gallatin">Source code →</a></li><li><a href="https://github.com/saltsystemslab/memmansurvey">GPU allocator benchmark suite →</a></li></ul>
+        <ul class="side-links"><li><a href="https://github.com/saltsystemslab/gallatin">Source code →</a></li><li><a href="https://doi.org/10.1145/3627535.3638499">Paper (PPoPP 2024) →</a></li><li><a href="https://github.com/saltsystemslab/memmansurvey">GPU allocator benchmark suite →</a></li></ul>
       </div>
       <div class="side-box">
         <h3>More in GPU Data Management</h3>
-        <ul class="related"><li><a href="gpu-filters.html">GPU Filters</a><span>High-performance filters for GPUs</span></li><li><a href="warpspeed.html">warpSpeed</a><span>Concurrent GPU hash tables</span></li><li><strong>Andes</strong><span>Coming soon</span></li></ul>
+        <ul class="related"><li><a href="gpu-filters.html">GPU Filters</a><span>High-performance filters for GPUs</span></li><li><a href="warpspeed.html">warpSpeed</a><span>Concurrent GPU hash tables</span></li><li><a href="andes.html">Andes</a><span>Efficient dynamic tasking on GPUs</span></li></ul>
       </div>
     </aside>
   </div>

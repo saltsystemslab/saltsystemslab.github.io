@@ -41,7 +41,32 @@ SITES = {
 
 # Projects that are listed but not released yet: their cards show a "Coming soon" badge
 # and they get no detail page. Remove a slug from here once its page or site is ready.
-COMING_SOON = {"andes"}
+COMING_SOON = set()
+
+
+# DOI of each project's main paper (arXiv preprints use their DataCite DOI). Shown as a DOI link
+# on the card and in the detail page's sidebar.
+DOI = {
+    "jasper": "10.14778/3836663.3836698",
+    "inferscale": "10.48550/arXiv.2607.27090",
+    "cascade": "10.48550/arXiv.2610.15254",
+    "andes": "10.48550/arXiv.2612.09389",
+    "gallatin": "10.1145/3627535.3638499",
+    "warpspeed": "10.1137/1.9781611978957.2",
+    "gpu-filters": "10.1145/3572848.3577507",
+    "aeris": "10.1145/3786621",
+    "skiqf": "10.1145/3802121",
+    "breadcrumb": "10.1145/3786629",
+    "zombie-hashing": "10.1145/3725424",
+    "cqf": "10.1145/3035918.3035963",
+    "vqf": "10.1145/3448016.3452841",
+    "adaptiveqf": "10.1145/3677128",
+    "iceberg": "10.1145/3588727",
+    "squeakr": "10.1093/bioinformatics/btx636",
+    "debgr": "10.1093/bioinformatics/btx261",
+    "mantis": "10.1016/j.cels.2018.05.021",
+    "locale": "10.64898/2026.05.12.724581",
+}
 
 
 def url_for(p, prefix=""):
@@ -54,6 +79,7 @@ SUMMARY = {
     "cascade": "Builds exact suffix arrays of LLM-scale corpora on a single GPU server, for corpora many times larger than GPU memory, and searches them with a batched query engine. 3.0–8.2× faster than infini-gram end to end.",
     "jasper": "A Vamana-graph ANNS index with RaBitQ quantization that runs index construction and queries entirely on the GPU, and scales to billion-vector datasets.",
     "inferscale": "An LLM inference framework that precomputes KV caches for memory chunks and injects the retrieved ones directly on the GPU. Time-to-first-token stays nearly flat as more memory is retrieved.",
+    "andes": "A GPU task runtime where tasks spawn new work on the device as they run, for graph traversal, search, and model checking. Up to 4.0× faster than the fastest competing GPU tasking framework.",
     "gallatin": "Lets GPU threads malloc and free allocations of any size inside kernels, with no host calls. Built on van Emde Boas trees to keep fragmentation low.",
     "warpspeed": "A library of thread-safe GPU hash tables and the building blocks for new ones, covering chaining, cuckoo, double, iceberg, and power-of-two-choice hashing.",
     "gpu-filters": "The Two-Choice Filter and the GPU Quotient Filter: fast set membership and counting on the GPU, up to 4.4× faster than earlier GPU filters.",
@@ -98,13 +124,15 @@ indices, distances = g.search(queries, k=10, beam_width=64)"""),
            ("Source code", "https://github.com/saltsystemslab/Jasper"),
            ("System paper (arXiv)", "https://arxiv.org/abs/2601.07048"),
            ("Directional beam search (VecDB 2026)", "https://prashantpandey.github.io/assets/pdf/uploads/vecdb26_dbs.pdf")],
-    citation="""@misc{mccoy2026gpuacceleratedanns,
-  title  = {GPU-Accelerated ANNS: Quantized for Speed, Built for Change},
-  author = {Hunter McCoy and Zikun Wang and Prashant Pandey},
-  year   = {2026},
-  eprint = {2601.07048},
-  archivePrefix = {arXiv},
-  url    = {https://arxiv.org/abs/2601.07048}
+    citation="""@article{mccoy2026jasper,
+  author  = {McCoy, Hunter and Wang, Zikun and Pandey, Prashant},
+  title   = {GPU-Accelerated ANNS: Quantized for Speed, Built for Change},
+  journal = {Proceedings of the VLDB Endowment},
+  volume  = {19},
+  number  = {11},
+  pages   = {3413--3426},
+  year    = {2026},
+  doi     = {10.14778/3836663.3836698}
 }""",
 ))
 
@@ -139,15 +167,47 @@ with InferScale(config) as engine:
   title   = {InferScale: GPU-Native KV Injection for Personalized LLM Serving},
   author  = {Li, Peter and Pandey, Prashant},
   journal = {arXiv preprint arXiv:2607.27090},
-  year    = {2026}
+  year    = {2026},
+  doi     = {10.48550/arXiv.2607.27090}
 }""",
 ))
 
 P.append(dict(
     slug="andes", name="Andes", area="gpu",
-    tagline="",
-    tags=[],
-    links=[("SALT on GitHub", "https://github.com/saltsystemslab")],
+    tagline="Efficient dynamic tasking on GPUs",
+    tags=["CUDA", "Header-only", "arXiv 2026"],
+    overview=[
+        "Graph traversal, combinatorial search, and state-space exploration are hard to schedule on GPUs because their parallel work is generated dynamically as the computation runs. Andes is a GPU task runtime that lets tasks discover and spawn new work directly on the device, with no host round-trips.",
+        "Andes groups dynamically generated work into device-launched, bulk-synchronous phases, which keeps scheduling overhead low. Its Flows programming interface exposes the structure of a computation and its dependencies, so the runtime can fuse tasks, specialize kernels, and build hierarchical reductions.",
+    ],
+    features=[
+        ("On-device graph growth", "recurse() re-submits a task to data-dependent depth, and device_subflow() builds and launches a new flow from inside a running task."),
+        ("Composable Flows", "Chain transform, filter, reduce, aggregate, scan, sort, while_loop, and frontier stages. Adjacent operations fuse into single kernels."),
+        ("Fast", "Matches or beats competing GPU tasking frameworks on twelve benchmarks, with a 4.0× speedup on single-source shortest paths over the fastest one."),
+        ("Model checking", "A GPU port of the Rumur model checker reaches 6.4–24.3× higher state-exploration throughput than GPUExplore 3.0."),
+    ],
+    usage=("Spawn 100 million tasks and reduce them on the GPU", "cpp", """#include <andes/andes.cuh>
+#include <andes/operations/lambda_reducer.cuh>
+using namespace andes;
+
+runtime rt;   // executor + Gallatin allocator from one budget
+
+auto flow_ = flow(rt)
+    .for_each([]__device__(auto& ctx, int) { return DIMS<1>(100'000'000); })
+    .transform([]__device__(auto& ctx, int) { return wrap(ctx.get_task_id()); })
+    .reduce(sum_reducer<uint64_t>());
+
+auto handle = flow_.finalize_with_result().submit(0);
+rt.launch_tasks();   // the only host call; handle.get() holds the sum"""),
+    links=[("Source code", "https://github.com/saltsystemslab/andes"),
+           ("Paper (arXiv)", "https://arxiv.org/pdf/2612.09389")],
+    citation="""@article{mccoy2026andes,
+  title   = {Andes: Efficient Dynamic Tasking on GPUs},
+  author  = {McCoy, Hunter and Pandey, Prashant},
+  journal = {arXiv preprint arXiv:2612.09389},
+  year    = {2026},
+  doi     = {10.48550/arXiv.2612.09389}
+}""",
 ))
 
 P.append(dict(
@@ -182,13 +242,22 @@ init_global_allocator(16ULL << 30, /*seed=*/42);   // host
 kernel<<<blocks, threads>>>();
 free_global_allocator();"""),
     links=[("Source code", "https://github.com/saltsystemslab/gallatin"),
+           ("Paper (PPoPP 2024)", "https://doi.org/10.1145/3627535.3638499"),
            ("GPU allocator benchmark suite", "https://github.com/saltsystemslab/memmansurvey")],
+    citation="""@inproceedings{mccoy2024gallatin,
+  author    = {McCoy, Hunter and Pandey, Prashant},
+  title     = {Gallatin: A General-Purpose GPU Memory Manager},
+  booktitle = {Proceedings of the 29th ACM SIGPLAN Annual Symposium on Principles and Practice of Parallel Programming (PPoPP)},
+  pages     = {364--376},
+  year      = {2024},
+  doi       = {10.1145/3627535.3638499}
+}""",
 ))
 
 P.append(dict(
     slug="warpspeed", name="warpSpeed", area="gpu",
     tagline="Concurrent GPU hash tables",
-    tags=["CUDA"],
+    tags=["CUDA", "ALENEX 2026"],
     overview=[
         "warpSpeed is a library of concurrent, thread-safe GPU hash tables, together with the building blocks for writing new ones. Every table has a similar API, and the repository includes a benchmark suite that compares the tables against existing state-of-the-art designs.",
         "Tables are initialized with a fixed number of keys, support key-value pairs up to 16 bytes, and are tiled for performance.",
@@ -208,7 +277,17 @@ uint64_t b = get_lock_bucket(tile, key);
 stall_lock(tile, b);
 upsert_replace_no_lock(tile, key, val);
 unlock(tile, b);"""),
-    links=[("Source code", "https://github.com/saltsystemslab/warpSpeed")],
+    links=[("Source code", "https://github.com/saltsystemslab/warpSpeed"),
+           ("Paper (ALENEX 2026)", "https://doi.org/10.1137/1.9781611978957.2"),
+           ("Paper (arXiv)", "https://arxiv.org/abs/2509.16407")],
+    citation="""@inproceedings{mccoy2026warpspeed,
+  author    = {McCoy, Hunter and Pandey, Prashant},
+  title     = {WarpSpeed: A High-Performance Library for Concurrent GPU Hash Tables},
+  booktitle = {Proceedings of the SIAM Symposium on Algorithm Engineering and Experiments (ALENEX)},
+  pages     = {15--30},
+  year      = {2026},
+  doi       = {10.1137/1.9781611978957.2}
+}""",
 ))
 
 P.append(dict(
@@ -250,12 +329,19 @@ P.append(dict(
     links=[("Project website", "https://saltsystemslab.github.io/Cascade/"),
            ("Source code", "https://github.com/saltsystemslab/Cascade"),
            ("Paper (arXiv)", "https://arxiv.org/abs/2610.15254")],
+    citation="""@article{khan2026cascade,
+  title   = {Cascade: GPU-Accelerated Out-of-Core Suffix Array Construction for LLM Corpora},
+  author  = {Khan, Jamshed and Pandey, Prashant},
+  journal = {arXiv preprint arXiv:2610.15254},
+  year    = {2026},
+  doi     = {10.48550/arXiv.2610.15254}
+}""",
 ))
 
 P.append(dict(
     slug="aeris", name="Aeris Filter", area="filters",
     tagline="Adaptive, expandable range filter",
-    tags=["C", "C++", "SplinterDB"],
+    tags=["C", "C++", "SplinterDB", "SIGMOD 2026"],
     overview=[
         "Aeris (Adaptive Expandable Range filter) is a range filter that resolves false positives as it encounters them. It is the first range filter to guarantee a bounded false-positive rate for any query distribution, including skewed and adversarial ones, where existing range filters' false-positive rates are unbounded.",
         "Aeris builds on the Memento filter, a fingerprint-based dynamic range filter, and inherits its dynamic updates, constant-time operations, and false-positive guarantees. It also expands efficiently and is monotonically adaptive, so it never forgets a false positive.",
@@ -275,13 +361,24 @@ result = qf_point_query(arqf->qf, left, QF_NO_LOCK);       // query
 result = qf_range_query(arqf->qf, left, right, QF_NO_LOCK);
 
 arqf_adapt_range(arqf, left, right, 0);                     // fix a false positive"""),
-    links=[("Source code", "https://github.com/saltsystemslab/AerisFilter")],
+    links=[("Source code", "https://github.com/saltsystemslab/AerisFilter"),
+           ("Paper (SIGMOD 2026)", "https://prashantpandey.github.io/assets/pdf/uploads/sigmod26_aeris.pdf")],
+    citation="""@article{chesetti2026aeris,
+  author  = {Chesetti, Yuvaraj and Eslami, Navid and Zhang, Huanchen and Dayan, Niv and Pandey, Prashant},
+  title   = {Aeris Filter: A Strongly and Monotonically Adaptive Range Filter},
+  journal = {Proceedings of the ACM on Management of Data},
+  volume  = {4},
+  number  = {1},
+  pages   = {1--26},
+  year    = {2026},
+  doi     = {10.1145/3786621}
+}""",
 ))
 
 P.append(dict(
     slug="skiqf", name="SkiQF", area="filters",
     tagline="Online adaptive quotient filters",
-    tags=["C", "C++", "SplinterDB", "WiredTiger"],
+    tags=["C", "C++", "SplinterDB", "WiredTiger", "SIGMOD 2026"],
     overview=[
         "Adaptive filters keep the observed false-positive rate low on skewed workloads by learning from repeated false positives. However, each adaptation adds disk I/O, which hurts throughput on workloads where false positives do not repeat.",
         "Existing adaptive filters adapt on every detected false positive. Online adaptive filters instead decide, as queries arrive, whether adapting is worth the cost. SkiQF applies ski-rental analysis to this adapt-or-tolerate decision and is 2-competitive on total I/O.",
@@ -294,13 +391,24 @@ P.append(dict(
     ],
     usage=("Run the experiments", "bash", """./setup.sh      # builds external dependencies (SplinterDB, WiredTiger)
 ./run_tests     # results are written to ./paper/<experiment-name>/"""),
-    links=[("Source code", "https://github.com/saltsystemslab/SkiRentalAdaptiveQF")],
+    links=[("Source code", "https://github.com/saltsystemslab/SkiRentalAdaptiveQF"),
+           ("Paper (SIGMOD 2026)", "https://prashantpandey.github.io/assets/pdf/uploads/sigmod26_skiqf.pdf")],
+    citation="""@article{chesetti2026ski,
+  author  = {Chesetti, Yuvaraj and Pandey, Prashant},
+  title   = {To Adapt or Not to Adapt, That is the Ski Question},
+  journal = {Proceedings of the ACM on Management of Data},
+  volume  = {4},
+  number  = {3},
+  pages   = {1--27},
+  year    = {2026},
+  doi     = {10.1145/3802121}
+}""",
 ))
 
 P.append(dict(
     slug="breadcrumb", name="Breadcrumb Filter", area="filters",
     tagline="SIMD-accelerated filter",
-    tags=["C++", "AVX-512"],
+    tags=["C++", "AVX-512", "SIGMOD 2026"],
     overview=[
         "Breadcrumb Filter is an AVX-512 filter. The repository includes a benchmark harness that compares it with the VQF, the CQF, and the prefix filter on single-threaded, multithreaded, mixed, insert/delete, and load-factor workloads.",
         "The filter is also integrated into WiredTiger, where it screens negative queries before they reach the database. This measures end-to-end query performance under a fixed memory budget.",
@@ -313,13 +421,25 @@ P.append(dict(
     usage=("Build and run", "bash", """git submodule update --init
 cd build && mkdir avx512 && cd avx512 && cmake ../.. && make && cd ..
 numactl -N 0 -m 0 ./avx512/Tester configs/ST_Config.txt outST.txt analysis"""),
-    links=[("Source code", "https://github.com/saltsystemslab/BreadcrumbFilter")],
+    links=[("Source code", "https://github.com/saltsystemslab/BreadcrumbFilter"),
+           ("Paper (SIGMOD 2026)", "https://prashantpandey.github.io/assets/pdf/uploads/sigmod26_bread.pdf")],
+    citation="""@article{krapivin2026breadcrumb,
+  author  = {Krapivin, Andrew and Rangarajan, Aaditya and Conway, Alex and Farach-Colton, Martin
+             and Johnson, Rob and Pandey, Prashant},
+  title   = {Breadcrumb Filters: Fast Fully Featured Filters},
+  journal = {Proceedings of the ACM on Management of Data},
+  volume  = {4},
+  number  = {1},
+  pages   = {1--28},
+  year    = {2026},
+  doi     = {10.1145/3786629}
+}""",
 ))
 
 P.append(dict(
     slug="zombie-hashing", name="Zombie Hashing", area="hashtables",
     tagline="Linear probing with consistent performance at high load",
-    tags=["C", "C++"],
+    tags=["C", "C++", "SIGMOD 2025"],
     overview=[
         "Zombie Hashing is a linear probing scheme that keeps performance consistent and data locality high, even at high load factors. Linear probing tables use tombstones (deletion markers) to speed up operations and reduce primary clustering. Those tombstones must be redistributed periodically, which halts all operations and makes performance uneven.",
         "Zombie Hashing redistributes tombstones within small windows instead, so the table never needs to stop. It comes in two variants: an ordered compact table and an unordered vectorized table based on Abseil.",
@@ -335,7 +455,18 @@ P.append(dict(
 ./run_throughput.sh   # churn throughput experiments
 ./run_latency.sh      # churn latency experiments
 ./plot_data.sh        # report at ./bench/report/main.pdf"""),
-    links=[("Source code", "https://github.com/saltsystemslab/ZombieHT")],
+    links=[("Source code", "https://github.com/saltsystemslab/ZombieHT"),
+           ("Paper (SIGMOD 2025)", "https://doi.org/10.1145/3725424")],
+    citation="""@article{chesetti2025zombie,
+  author  = {Chesetti, Yuvaraj and Shi, Benwei and Phillips, Jeff M. and Pandey, Prashant},
+  title   = {Zombie Hashing: Reanimating Tombstones in Graveyard},
+  journal = {Proceedings of the ACM on Management of Data},
+  volume  = {3},
+  number  = {3},
+  pages   = {1--27},
+  year    = {2025},
+  doi     = {10.1145/3725424}
+}""",
 ))
 
 P.append(dict(
@@ -397,7 +528,9 @@ $ make THREAD=1 main_tx && ./main_tx 24 4    # thread-safe inserts"""),
                and Martin Farach-Colton and Rob Johnson},
   title     = {Vector Quotient Filters: Overcoming the Time/Space Trade-Off in Filter Design},
   booktitle = {Proceedings of the 2021 ACM International Conference on Management of Data (SIGMOD)},
-  year      = {2021}
+  pages     = {1386--1399},
+  year      = {2021},
+  doi       = {10.1145/3448016.3452841}
 }""",
 ))
 
@@ -605,6 +738,7 @@ uv run python scripts/run_benchmark.py \\
 ))
 
 BY_SLUG = {p["slug"]: p for p in P}
+assert set(DOI) <= set(BY_SLUG)
 assert sorted(BY_SLUG) == sorted(s for v in ORDER.values() for s in v)
 
 e = html.escape
@@ -627,7 +761,11 @@ def page(p):
     if p.get("citation"):
         body.append(f'<h2>Citation</h2><pre><code>{e(p["citation"])}</code></pre>')
 
-    links = "".join(f'<li><a href="{e(u)}">{e(t)} →</a></li>' for t, u in p["links"])
+    side = list(p["links"])
+    doi_url = f'https://doi.org/{DOI[p["slug"]]}' if p["slug"] in DOI else None
+    if doi_url and all(u != doi_url for _, u in side):
+        side.append((f'DOI: {DOI[p["slug"]]}', doi_url))
+    links = "".join(f'<li><a href="{e(u)}">{e(t)} →</a></li>' for t, u in side)
     related = [BY_SLUG[x] for x in ORDER[p["area"]] if x != p["slug"]]
     rel = "".join(f'<li><a href="{e(url_for(q))}">{e(q["name"])}</a><span>{e(q["tagline"])}</span></li>'
                   if url_for(q) else f'<li><strong>{e(q["name"])}</strong><span>Coming soon</span></li>'
@@ -716,7 +854,7 @@ def card(p):
     body = f'<p>{e(SUMMARY[p["slug"]])}</p>' if p["slug"] in SUMMARY else ""
     href = url_for(p, "projects/")
     code = next((u for t, u in p["links"] if t == "Source code"), None)
-    paper = next((u for t, u in p["links"] if t.startswith("Paper")), None)
+    paper = next((u for t, u in p["links"] if "paper" in t.lower().split(" (")[0]), None)
     site = next((u for t, u in p["links"] if t == "Project website"), None)
     if p["slug"] in COMING_SOON:
         links = []
@@ -727,6 +865,8 @@ def card(p):
         if site: links.append(f'<a href="{e(site)}">Website</a>')
     if code: links.append(f'<a href="{e(code)}">Code</a>')
     if paper: links.append(f'<a href="{e(paper)}">Paper</a>')
+    if p["slug"] in DOI and p["slug"] not in COMING_SOON:
+        links.append(f'<a href="https://doi.org/{e(DOI[p["slug"]])}">DOI</a>')
     return f"""
         <article class="project" id="{p["slug"]}">
           <h3>{f'<a href="{e(href)}">{e(p["name"])}</a>' if href else e(p["name"])}{' <span class="soon">Coming soon</span>' if not href else ""}</h3>

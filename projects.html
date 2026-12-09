@@ -45,42 +45,42 @@
           <p class="tagline">A general-purpose counting filter</p>
           <p>A general-purpose counting filter that is small, fast, and cache-friendly. It supports counting, deletions, resizing, merging, and concurrent access, and scales out of RAM to SSD.</p>
           <div class="meta"><span class="chip">C</span><span class="chip">SIGMOD 2017</span></div>
-          <div class="links"><a href="projects/cqf.html">Details</a> <a href="https://github.com/saltsystemslab/cqf">Code</a> <a href="https://doi.org/10.1145/3035918.3035963">Paper</a></div>
+          <div class="links"><a href="projects/cqf.html">Details</a> <a href="https://github.com/saltsystemslab/cqf">Code</a> <a href="https://doi.org/10.1145/3035918.3035963">Paper</a> <a href="https://doi.org/10.1145/3035918.3035963">DOI</a></div>
         </article>
         <article class="project" id="vqf">
           <h3><a href="projects/vqf.html">Vector Quotient Filter</a></h3>
           <p class="tagline">Overcoming the time/space trade-off in filter design</p>
           <p>Uses power-of-two-choices hashing and SIMD to deliver consistently high throughput across load factors, overcoming the classic time/space trade-off.</p>
           <div class="meta"><span class="chip">C</span><span class="chip">AVX-512</span><span class="chip">SIGMOD 2021</span></div>
-          <div class="links"><a href="projects/vqf.html">Details</a> <a href="https://github.com/saltsystemslab/vqf">Code</a> <a href="https://doi.org/10.1145/3448016.3452841">Paper</a></div>
+          <div class="links"><a href="projects/vqf.html">Details</a> <a href="https://github.com/saltsystemslab/vqf">Code</a> <a href="https://doi.org/10.1145/3448016.3452841">Paper</a> <a href="https://doi.org/10.1145/3448016.3452841">DOI</a></div>
         </article>
         <article class="project" id="breadcrumb">
           <h3><a href="projects/breadcrumb.html">Breadcrumb Filter</a></h3>
           <p class="tagline">SIMD-accelerated filter</p>
           <p>An AVX-512 filter benchmarked against the VQF, CQF, and prefix filter, and integrated into WiredTiger to screen negative queries.</p>
-          <div class="meta"><span class="chip">C++</span><span class="chip">AVX-512</span></div>
-          <div class="links"><a href="projects/breadcrumb.html">Details</a> <a href="https://github.com/saltsystemslab/BreadcrumbFilter">Code</a></div>
+          <div class="meta"><span class="chip">C++</span><span class="chip">AVX-512</span><span class="chip">SIGMOD 2026</span></div>
+          <div class="links"><a href="projects/breadcrumb.html">Details</a> <a href="https://github.com/saltsystemslab/BreadcrumbFilter">Code</a> <a href="https://prashantpandey.github.io/assets/pdf/uploads/sigmod26_bread.pdf">Paper</a> <a href="https://doi.org/10.1145/3786629">DOI</a></div>
         </article>
         <article class="project" id="adaptiveqf">
           <h3><a href="https://saltsystemslab.github.io/adaptiveqf/">Adaptive Quotient Filter</a></h3>
           <p class="tagline">A quotient filter that adapts to false positives</p>
           <p>A quotient filter that adapts to false positives by extending fingerprints, so the same false positive never repeats, while keeping cache efficiency and mergeability.</p>
           <div class="meta"><span class="chip">C</span><span class="chip">C++</span><span class="chip">SIGMOD 2025</span></div>
-          <div class="links"><a href="https://saltsystemslab.github.io/adaptiveqf/">Project site ↗</a> <a href="https://github.com/saltsystemslab/adaptiveqf">Code</a> <a href="https://arxiv.org/abs/2405.10253">Paper</a></div>
+          <div class="links"><a href="https://saltsystemslab.github.io/adaptiveqf/">Project site ↗</a> <a href="https://github.com/saltsystemslab/adaptiveqf">Code</a> <a href="https://arxiv.org/abs/2405.10253">Paper</a> <a href="https://doi.org/10.1145/3677128">DOI</a></div>
         </article>
         <article class="project" id="skiqf">
           <h3><a href="projects/skiqf.html">SkiQF</a></h3>
           <p class="tagline">Online adaptive quotient filters</p>
           <p>Uses ski-rental analysis to decide when adapting to a false positive is worth the disk I/O, which makes it 2-competitive on total I/O.</p>
-          <div class="meta"><span class="chip">C</span><span class="chip">C++</span><span class="chip">SplinterDB</span><span class="chip">WiredTiger</span></div>
-          <div class="links"><a href="projects/skiqf.html">Details</a> <a href="https://github.com/saltsystemslab/SkiRentalAdaptiveQF">Code</a></div>
+          <div class="meta"><span class="chip">C</span><span class="chip">C++</span><span class="chip">SplinterDB</span><span class="chip">WiredTiger</span><span class="chip">SIGMOD 2026</span></div>
+          <div class="links"><a href="projects/skiqf.html">Details</a> <a href="https://github.com/saltsystemslab/SkiRentalAdaptiveQF">Code</a> <a href="https://prashantpandey.github.io/assets/pdf/uploads/sigmod26_skiqf.pdf">Paper</a> <a href="https://doi.org/10.1145/3802121">DOI</a></div>
         </article>
         <article class="project" id="aeris">
           <h3><a href="projects/aeris.html">Aeris Filter</a></h3>
           <p class="tagline">Adaptive, expandable range filter</p>
           <p>The first range filter that guarantees a bounded false-positive rate for any query distribution, including adversarial ones. It never forgets a false positive.</p>
-          <div class="meta"><span class="chip">C</span><span class="chip">C++</span><span class="chip">SplinterDB</span></div>
-          <div class="links"><a href="projects/aeris.html">Details</a> <a href="https://github.com/saltsystemslab/AerisFilter">Code</a></div>
+          <div class="meta"><span class="chip">C</span><span class="chip">C++</span><span class="chip">SplinterDB</span><span class="chip">SIGMOD 2026</span></div>
+          <div class="links"><a href="projects/aeris.html">Details</a> <a href="https://github.com/saltsystemslab/AerisFilter">Code</a> <a href="https://prashantpandey.github.io/assets/pdf/uploads/sigmod26_aeris.pdf">Paper</a> <a href="https://doi.org/10.1145/3786621">DOI</a></div>
         </article>
       </div>
     </div>
@@ -95,14 +95,14 @@
           <p class="tagline">High-performance hash tables through stability and low associativity</p>
           <p>A fast, concurrent, resizable hash table that achieves both stability and low associativity. It runs on DRAM and persistent memory.</p>
           <div class="meta"><span class="chip">C</span><span class="chip">PMEM</span><span class="chip">SIGMOD 2023</span></div>
-          <div class="links"><a href="projects/iceberg.html">Details</a> <a href="https://github.com/saltsystemslab/iceberghashtable">Code</a> <a href="https://doi.org/10.1145/3588727">Paper</a></div>
+          <div class="links"><a href="projects/iceberg.html">Details</a> <a href="https://github.com/saltsystemslab/iceberghashtable">Code</a> <a href="https://doi.org/10.1145/3588727">Paper</a> <a href="https://doi.org/10.1145/3588727">DOI</a></div>
         </article>
         <article class="project" id="zombie-hashing">
           <h3><a href="projects/zombie-hashing.html">Zombie Hashing</a></h3>
           <p class="tagline">Linear probing with consistent performance at high load</p>
           <p>Redistributes tombstones within small windows instead of halting for global rebuilds, so linear probing stays fast even at 95% load.</p>
-          <div class="meta"><span class="chip">C</span><span class="chip">C++</span></div>
-          <div class="links"><a href="projects/zombie-hashing.html">Details</a> <a href="https://github.com/saltsystemslab/ZombieHT">Code</a></div>
+          <div class="meta"><span class="chip">C</span><span class="chip">C++</span><span class="chip">SIGMOD 2025</span></div>
+          <div class="links"><a href="projects/zombie-hashing.html">Details</a> <a href="https://github.com/saltsystemslab/ZombieHT">Code</a> <a href="https://doi.org/10.1145/3725424">Paper</a> <a href="https://doi.org/10.1145/3725424">DOI</a></div>
         </article>
       </div>
     </div>
@@ -117,28 +117,28 @@
           <p class="tagline">High-performance filters for GPUs</p>
           <p>The Two-Choice Filter and the GPU Quotient Filter: fast set membership and counting on the GPU, up to 4.4× faster than earlier GPU filters.</p>
           <div class="meta"><span class="chip">CUDA</span><span class="chip">PPoPP 2023</span></div>
-          <div class="links"><a href="projects/gpu-filters.html">Details</a> <a href="https://github.com/saltsystemslab/gpu-filters">Code</a> <a href="https://doi.org/10.1145/3572848.3577507">Paper</a></div>
+          <div class="links"><a href="projects/gpu-filters.html">Details</a> <a href="https://github.com/saltsystemslab/gpu-filters">Code</a> <a href="https://doi.org/10.1145/3572848.3577507">Paper</a> <a href="https://doi.org/10.1145/3572848.3577507">DOI</a></div>
         </article>
         <article class="project" id="warpspeed">
           <h3><a href="projects/warpspeed.html">warpSpeed</a></h3>
           <p class="tagline">Concurrent GPU hash tables</p>
           <p>A library of thread-safe GPU hash tables and the building blocks for new ones, covering chaining, cuckoo, double, iceberg, and power-of-two-choice hashing.</p>
-          <div class="meta"><span class="chip">CUDA</span></div>
-          <div class="links"><a href="projects/warpspeed.html">Details</a> <a href="https://github.com/saltsystemslab/warpSpeed">Code</a></div>
+          <div class="meta"><span class="chip">CUDA</span><span class="chip">ALENEX 2026</span></div>
+          <div class="links"><a href="projects/warpspeed.html">Details</a> <a href="https://github.com/saltsystemslab/warpSpeed">Code</a> <a href="https://doi.org/10.1137/1.9781611978957.2">Paper</a> <a href="https://doi.org/10.1137/1.9781611978957.2">DOI</a></div>
         </article>
         <article class="project" id="gallatin">
           <h3><a href="projects/gallatin.html">Gallatin</a></h3>
           <p class="tagline">General-purpose GPU memory manager</p>
           <p>Lets GPU threads malloc and free allocations of any size inside kernels, with no host calls. Built on van Emde Boas trees to keep fragmentation low.</p>
           <div class="meta"><span class="chip">CUDA</span><span class="chip">Header-only</span><span class="chip">PPoPP 2024</span></div>
-          <div class="links"><a href="projects/gallatin.html">Details</a> <a href="https://github.com/saltsystemslab/gallatin">Code</a></div>
+          <div class="links"><a href="projects/gallatin.html">Details</a> <a href="https://github.com/saltsystemslab/gallatin">Code</a> <a href="https://doi.org/10.1145/3627535.3638499">Paper</a> <a href="https://doi.org/10.1145/3627535.3638499">DOI</a></div>
         </article>
         <article class="project" id="andes">
-          <h3>Andes <span class="soon">Coming soon</span></h3>
-          
-          
-          <div class="meta"></div>
-          
+          <h3><a href="projects/andes.html">Andes</a></h3>
+          <p class="tagline">Efficient dynamic tasking on GPUs</p>
+          <p>A GPU task runtime where tasks spawn new work on the device as they run, for graph traversal, search, and model checking. Up to 4.0× faster than the fastest competing GPU tasking framework.</p>
+          <div class="meta"><span class="chip">CUDA</span><span class="chip">Header-only</span><span class="chip">arXiv 2026</span></div>
+          <div class="links"><a href="projects/andes.html">Details</a> <a href="https://github.com/saltsystemslab/andes">Code</a> <a href="https://arxiv.org/pdf/2612.09389">Paper</a> <a href="https://doi.org/10.48550/arXiv.2612.09389">DOI</a></div>
         </article>
       </div>
     </div>
@@ -153,21 +153,21 @@
           <p class="tagline">GPU-native approximate nearest neighbor search</p>
           <p>A Vamana-graph ANNS index with RaBitQ quantization that runs index construction and queries entirely on the GPU, and scales to billion-vector datasets.</p>
           <div class="meta"><span class="chip">CUDA</span><span class="chip">Python</span><span class="chip">VLDB 2026</span></div>
-          <div class="links"><a href="https://saltsystemslab.github.io/Jasper/">Project site ↗</a> <a href="https://github.com/saltsystemslab/Jasper">Code</a></div>
+          <div class="links"><a href="https://saltsystemslab.github.io/Jasper/">Project site ↗</a> <a href="https://github.com/saltsystemslab/Jasper">Code</a> <a href="https://arxiv.org/abs/2601.07048">Paper</a> <a href="https://doi.org/10.14778/3836663.3836698">DOI</a></div>
         </article>
         <article class="project" id="inferscale">
           <h3><a href="https://saltsystemslab.github.io/InferScale/">InferScale</a></h3>
           <p class="tagline">GPU-native KV injection for personalized LLM serving</p>
           <p>An LLM inference framework that precomputes KV caches for memory chunks and injects the retrieved ones directly on the GPU. Time-to-first-token stays nearly flat as more memory is retrieved.</p>
           <div class="meta"><span class="chip">Python</span><span class="chip">CUDA</span><span class="chip">arXiv 2026</span></div>
-          <div class="links"><a href="https://saltsystemslab.github.io/InferScale/">Project site ↗</a> <a href="https://github.com/saltsystemslab/InferScale">Code</a> <a href="https://arxiv.org/abs/2607.27090">Paper</a></div>
+          <div class="links"><a href="https://saltsystemslab.github.io/InferScale/">Project site ↗</a> <a href="https://github.com/saltsystemslab/InferScale">Code</a> <a href="https://arxiv.org/abs/2607.27090">Paper</a> <a href="https://doi.org/10.48550/arXiv.2607.27090">DOI</a></div>
         </article>
         <article class="project" id="cascade">
           <h3><a href="https://saltsystemslab.github.io/Cascade/">Cascade</a></h3>
           <p class="tagline">GPU-accelerated out-of-core suffix array construction</p>
           <p>Builds exact suffix arrays of LLM-scale corpora on a single GPU server, for corpora many times larger than GPU memory, and searches them with a batched query engine. 3.0–8.2× faster than infini-gram end to end.</p>
           <div class="meta"><span class="chip">CUDA</span><span class="chip">C++</span><span class="chip">arXiv 2026</span></div>
-          <div class="links"><a href="https://saltsystemslab.github.io/Cascade/">Project site ↗</a> <a href="https://github.com/saltsystemslab/Cascade">Code</a> <a href="https://arxiv.org/abs/2610.15254">Paper</a></div>
+          <div class="links"><a href="https://saltsystemslab.github.io/Cascade/">Project site ↗</a> <a href="https://github.com/saltsystemslab/Cascade">Code</a> <a href="https://arxiv.org/abs/2610.15254">Paper</a> <a href="https://doi.org/10.48550/arXiv.2610.15254">DOI</a></div>
         </article>
       </div>
     </div>
@@ -182,28 +182,28 @@
           <p class="tagline">An exact and approximate k-mer counting system</p>
           <p>Counts k-mers exactly or approximately using the CQF. Uses 1.5–4.3× less memory than the state of the art and answers k-mer queries over an order of magnitude faster.</p>
           <div class="meta"><span class="chip">C++</span><span class="chip">Bioinformatics 2017</span></div>
-          <div class="links"><a href="projects/squeakr.html">Details</a> <a href="https://github.com/splatlab/squeakr">Code</a> <a href="https://doi.org/10.1093/bioinformatics/btx636">Paper</a></div>
+          <div class="links"><a href="projects/squeakr.html">Details</a> <a href="https://github.com/splatlab/squeakr">Code</a> <a href="https://doi.org/10.1093/bioinformatics/btx636">Paper</a> <a href="https://doi.org/10.1093/bioinformatics/btx636">DOI</a></div>
         </article>
         <article class="project" id="debgr">
           <h3><a href="projects/debgr.html">deBGR</a></h3>
           <p class="tagline">A near-exact representation of the weighted de Bruijn graph</p>
           <p>A near-exact weighted de Bruijn graph that cuts Squeakr&#x27;s errors by four orders of magnitude while adding less than 10% space.</p>
           <div class="meta"><span class="chip">C++</span><span class="chip">ISMB 2017</span></div>
-          <div class="links"><a href="projects/debgr.html">Details</a> <a href="https://github.com/splatlab/debgr">Code</a> <a href="https://doi.org/10.1093/bioinformatics/btx261">Paper</a></div>
+          <div class="links"><a href="projects/debgr.html">Details</a> <a href="https://github.com/splatlab/debgr">Code</a> <a href="https://doi.org/10.1093/bioinformatics/btx261">Paper</a> <a href="https://doi.org/10.1093/bioinformatics/btx261">DOI</a></div>
         </article>
         <article class="project" id="mantis">
           <h3><a href="projects/mantis.html">Mantis</a></h3>
           <p class="tagline">A fast, small, and exact large-scale sequence-search index</p>
           <p>Indexes thousands of raw-read experiments for exact sequence search, with no false positives or negatives. Doubles as a colored de Bruijn graph.</p>
           <div class="meta"><span class="chip">C++</span><span class="chip">Cell Systems 2018</span><span class="chip">RECOMB 2019</span></div>
-          <div class="links"><a href="projects/mantis.html">Details</a> <a href="https://github.com/splatlab/mantis">Code</a> <a href="https://doi.org/10.1016/j.cels.2018.05.021">Paper</a></div>
+          <div class="links"><a href="projects/mantis.html">Details</a> <a href="https://github.com/splatlab/mantis">Code</a> <a href="https://doi.org/10.1016/j.cels.2018.05.021">Paper</a> <a href="https://doi.org/10.1016/j.cels.2018.05.021">DOI</a></div>
         </article>
         <article class="project" id="locale">
           <h3><a href="projects/locale.html">LOCALE</a></h3>
           <p class="tagline">Local-alignment embeddings for noise-robust DNA search at scale</p>
           <p>A DNA embedding model trained to rank locally aligned sequences first, so search over raw-read repositories stays accurate under mutations and sequencing noise. 4.5× the AUPRC of MetaGraph at SRA scale.</p>
           <div class="meta"><span class="chip">Python</span><span class="chip">CUDA</span><span class="chip">bioRxiv 2026</span></div>
-          <div class="links"><a href="projects/locale.html">Details</a> <a href="https://github.com/ryansynk/locale">Code</a> <a href="https://www.biorxiv.org/content/10.64898/2026.05.12.724581v3.full.pdf">Paper</a></div>
+          <div class="links"><a href="projects/locale.html">Details</a> <a href="https://github.com/ryansynk/locale">Code</a> <a href="https://www.biorxiv.org/content/10.64898/2026.05.12.724581v3.full.pdf">Paper</a> <a href="https://doi.org/10.64898/2026.05.12.724581">DOI</a></div>
         </article>
       </div>
     </div>

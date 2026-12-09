@@ -26,18 +26,27 @@
     <p class="crumbs"><a href="../projects.html">Projects</a> / <a href="../projects.html#filters">Filters</a></p>
     <h1>SkiQF</h1>
     <p class="lede">Online adaptive quotient filters</p>
-    <div class="meta"><span class="chip">C</span><span class="chip">C++</span><span class="chip">SplinterDB</span><span class="chip">WiredTiger</span></div>
+    <div class="meta"><span class="chip">C</span><span class="chip">C++</span><span class="chip">SplinterDB</span><span class="chip">WiredTiger</span><span class="chip">SIGMOD 2026</span></div>
   </div>
 
   <div class="wrap detail">
     <article class="prose">
       <h2>Overview</h2><p>Adaptive filters keep the observed false-positive rate low on skewed workloads by learning from repeated false positives. However, each adaptation adds disk I/O, which hurts throughput on workloads where false positives do not repeat.</p><p>Existing adaptive filters adapt on every detected false positive. Online adaptive filters instead decide, as queries arrive, whether adapting is worth the cost. SkiQF applies ski-rental analysis to this adapt-or-tolerate decision and is 2-competitive on total I/O.</p><h2>Key features</h2><div class="features"><div class="feature"><h3>SkiQF</h3><p>Ski-rental-based adaptation that is 2-competitive on total I/O.</p></div><div class="feature"><h3>HybridSkiQF</h3><p>Combines SkiQF with additional heuristics.</p></div><div class="feature"><h3>Common interface</h3><p>All variants extend BaseAdaptiveFilter and share one query/adapt API.</p></div><div class="feature"><h3>Reproducible</h3><p>One script runs the paper&#x27;s full experiment suite on SplinterDB and WiredTiger.</p></div></div><h2>Run the experiments</h2><pre><code class="lang-bash">./setup.sh      # builds external dependencies (SplinterDB, WiredTiger)
-./run_tests     # results are written to ./paper/&lt;experiment-name&gt;/</code></pre>
+./run_tests     # results are written to ./paper/&lt;experiment-name&gt;/</code></pre><h2>Citation</h2><pre><code>@article{chesetti2026ski,
+  author  = {Chesetti, Yuvaraj and Pandey, Prashant},
+  title   = {To Adapt or Not to Adapt, That is the Ski Question},
+  journal = {Proceedings of the ACM on Management of Data},
+  volume  = {4},
+  number  = {3},
+  pages   = {1--27},
+  year    = {2026},
+  doi     = {10.1145/3802121}
+}</code></pre>
     </article>
     <aside class="side">
       <div class="side-box">
         <h3>Links</h3>
-        <ul class="side-links"><li><a href="https://github.com/saltsystemslab/SkiRentalAdaptiveQF">Source code →</a></li></ul>
+        <ul class="side-links"><li><a href="https://github.com/saltsystemslab/SkiRentalAdaptiveQF">Source code →</a></li><li><a href="https://prashantpandey.github.io/assets/pdf/uploads/sigmod26_skiqf.pdf">Paper (SIGMOD 2026) →</a></li><li><a href="https://doi.org/10.1145/3802121">DOI: 10.1145/3802121 →</a></li></ul>
       </div>
       <div class="side-box">
         <h3>More in Filters</h3>
